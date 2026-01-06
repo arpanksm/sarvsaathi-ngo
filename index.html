@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarvsaathi Welfare Trust | Empowering Lives</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF6B35', 
+                            teal: '#004E64',    
+                            light: '#F7FFF7',   
+                            dark: '#1A535C',    
+                            yellow: '#FFE66D',
+                            gray: '#F3F4F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden; 
+            scroll-behavior: smooth; 
+            background-color: #F7FFF7; 
+        }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Transitions */
+        .modal { transition: opacity 0.3s ease, transform 0.3s ease; }
+        body.modal-active { overflow-y: hidden; }
+
+        /* Nav Hover */
+        .nav-item { position: relative; }
+        .nav-item::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 0; background-color: #FF6B35;
+            transition: width 0.3s ease;
+        }
+        .nav-item:hover::after { width: 100%; }
+
+        /* Loader */
+        #loader {
+            position: fixed; inset: 0; background: white; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        /* Text truncation for cards */
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Hero Slider Transitions */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 0;
+        }
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+        .slide-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out 0.5s;
+        }
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery Carousel Transitions */
+        .gallery-slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .gallery-slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div id="loader">
+        <div class="flex flex-col items-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-brand-orange mb-4"></div>
+            <h2 class="text-xl font-serif text-brand-teal animate-pulse">Sarvsaathi...</h2>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-2 group">
+                <img src="/Images/logo.jpeg" alt="Logo" class="w-10 h-10 rounded-full object-cover shadow-lg group-hover:scale-110 transition-transform">
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold leading-none tracking-tight text-gray-900">SARVSAATHI</span>
+                    <span class="text-xs text-brand-orange font-medium tracking-widest uppercase">Welfare Trust</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#home" class="nav-item font-medium text-gray-600 hover:text-brand-orange transition">Home</a>
+                <a href="#about" class="nav-item font-medium text-gray-600 hover:text-brand-orange transition">Our Story</a>
+                <a href="#campaigns" class="nav-item font-medium text-gray-600 hover:text-brand-orange transition">Campaigns</a>
+                <a href="#contact" class="nav-item font-medium text-gray-600 hover:text-brand-orange transition">Contact</a>
+                <a href="#donate" class="bg-brand-orange hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-semibold shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-1">
+                    Donate Now
+                </a>
+            </div>
+
+            <button class="lg:hidden text-2xl text-gray-700 focus:outline-none" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t absolute w-full shadow-xl">
+            <a href="#home" onclick="toggleMenu()" class="block py-4 px-6 border-b hover:bg-orange-50">Home</a>
+            <a href="#about" onclick="toggleMenu()" class="block py-4 px-6 border-b hover:bg-orange-50">About Us</a>
+            <a href="#campaigns" onclick="toggleMenu()" class="block py-4 px-6 border-b hover:bg-orange-50">Campaigns</a>
+            <a href="#donate" onclick="toggleMenu()" class="block py-4 px-6 bg-brand-orange text-white font-bold">Donate Now</a>
+        </div>
+    </nav>
+
+    <main id="app" class="min-h-screen pt-20"></main>
+
+
+    <div id="storyModal" class="modal opacity-0 pointer-events-none fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0 bg-gray-900 opacity-80"></div>
+        <div class="modal-container bg-white w-full max-w-2xl mx-auto rounded-2xl shadow-2xl z-50 overflow-hidden relative animate-[fadeIn_0.3s_ease-out]">
+            
+            <button onclick="closeStoryModal()" class="absolute top-4 right-4 z-10 bg-white/80 rounded-full p-2 hover:bg-white text-gray-800 transition shadow">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <img id="s_img" src="" class="w-full h-64 object-cover">
+            
+            <div class="p-8 overflow-y-auto max-h-[60vh]">
+                <h2 id="s_title" class="text-3xl font-bold font-serif mb-4 text-gray-900"></h2>
+                <div class="w-16 h-1 bg-brand-orange mb-6"></div>
+                <p id="s_content" class="text-gray-600 leading-relaxed text-lg whitespace-pre-line"></p>
+                
+                <button onclick="window.location.hash='#donate'; closeStoryModal()" class="mt-8 w-full bg-brand-teal text-white py-3 rounded-lg font-bold hover:bg-teal-800 transition shadow-lg">
+                    Support Causes Like This
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal opacity-0 pointer-events-none fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0 bg-gray-900 opacity-75"></div>
+        
+        <div class="modal-container bg-white w-full max-w-4xl mx-auto rounded shadow-lg z-50 overflow-y-auto max-h-[90vh] animate-[fadeIn_0.3s_ease-out]">
+            <div class="modal-content py-4 text-left px-6">
+                
+                <div class="flex justify-between items-center pb-3 border-b border-gray-200">
+                    <p class="text-2xl font-bold text-gray-800">Edit Campaign Details</p>
+                    <div class="modal-close cursor-pointer z-50" onclick="closeEditModal()">
+                        <i class="fas fa-times text-xl text-gray-500 hover:text-red-500"></i>
+                    </div>
+                </div>
+
+                <form id="editForm" onsubmit="saveEdit(event)" class="mt-4 space-y-6">
+                    <input type="hidden" id="e_id">
+                    
+                    <div class="p-6 bg-gray-50 rounded border border-gray-200">
+                        <div class="flex justify-between items-center mb-4 border-b pb-2">
+                            <h3 class="text-brand-teal font-bold">1. Campaign Status</h3>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="e_urgent" class="w-5 h-5 text-brand-orange focus:ring-brand-orange border-gray-300 rounded">
+                                <label for="e_urgent" class="ml-2 text-sm font-bold text-red-600 uppercase">Mark as Urgent</label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Status</label>
+                                <select id="e_status" class="w-full border p-3 rounded bg-white focus:outline-none focus:border-brand-orange">
+                                    <option value="Upcoming">Upcoming</option>
+                                    <option value="Running">Running</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Funds Raised (₹)</label>
+                                <input type="number" id="e_raised" class="w-full border p-3 rounded bg-white focus:outline-none focus:border-brand-orange">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-gray-50 rounded border border-gray-200">
+                        <h3 class="text-brand-teal font-bold mb-4 border-b pb-2">2. Timeline</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Launch Date</label>
+                                <input type="date" id="e_startDate" class="w-full border p-3 rounded bg-white focus:outline-none focus:border-brand-orange">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Completion Date</label>
+                                <input type="date" id="e_endDate" class="w-full border p-3 rounded bg-white focus:outline-none focus:border-brand-orange">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-gray-50 rounded border border-gray-200">
+                        <h3 class="text-brand-teal font-bold mb-4 border-b pb-2">3. Success Story</h3>
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">Impact Report / Story</label>
+                        <textarea id="e_story" rows="5" class="w-full border p-3 rounded bg-white focus:outline-none focus:border-brand-orange" placeholder="Describe the outcome of the campaign. This will be shown when status is 'Completed'."></textarea>
+                    </div>
+
+                    <div class="p-6 bg-gray-50 rounded border border-gray-200">
+                        <h3 class="text-brand-teal font-bold mb-4 border-b pb-2">4. Impact Gallery (Max 5 Images)</h3>
+                        <p class="text-xs text-gray-500 mb-3">Paste image URLs (e.g., from Unsplash)</p>
+                        <div class="grid gap-3">
+                            <input type="text" id="e_img1" placeholder="Image URL 1" class="w-full border p-2 rounded text-sm bg-white">
+                            <input type="text" id="e_img2" placeholder="Image URL 2" class="w-full border p-2 rounded text-sm bg-white">
+                            <input type="text" id="e_img3" placeholder="Image URL 3" class="w-full border p-2 rounded text-sm bg-white">
+                            <input type="text" id="e_img4" placeholder="Image URL 4" class="w-full border p-2 rounded text-sm bg-white">
+                            <input type="text" id="e_img5" placeholder="Image URL 5" class="w-full border p-2 rounded text-sm bg-white">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-4 border-t gap-4 sticky bottom-0 bg-white pb-2">
+                        <button type="button" onclick="closeEditModal()" class="px-6 py-3 bg-gray-300 rounded font-medium hover:bg-gray-400 transition">Cancel</button>
+                        <button type="submit" class="px-8 py-3 bg-brand-orange text-white rounded font-bold shadow-lg hover:bg-orange-600 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-brand-teal text-white pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 font-serif">Sarvsaathi<span class="text-brand-orange">.</span></h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Registered under the Indian Trust Act, 1882. Creating a future of dignity and security.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b-2 border-brand-orange inline-block pb-1">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#about" class="hover:text-brand-orange transition">Who We Are</a></li>
+                        <li><a href="#campaigns" class="hover:text-brand-orange transition">Our Projects</a></li>
+                        <li><a href="#donate" class="hover:text-brand-orange transition">Tax Exemption (80G)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 border-b-2 border-white inline-block pb-1">Contact</h4>
+                    <ul class="space-y-4 text-gray-300">
+                        <li><i class="fas fa-map-marker-alt text-brand-orange mr-2"></i> Faridabad, India</li>
+                        <li><i class="fas fa-phone-alt text-brand-orange mr-2"></i> +91 98999 85676</li>
+                        <li><i class="fas fa-envelope text-brand-orange mr-2"></i> info@sarvsaathi.org</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Staff Area</h4>
+                    <a href="#login" class="text-gray-300 hover:text-white border border-gray-500 px-4 py-2 rounded transition inline-block mb-2">Admin Login</a>
+                    <p class="text-xs text-gray-400">Restricted access for staff members only.</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm text-gray-400">
+                &copy; 2025 Sarvsaathi Welfare Trust. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script type="module">
+        // =========================================================
+        // FIREBASE SETUP & INITIALIZATION
+        // =========================================================
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // IMPORTANT: REPLACE THIS CONFIG WITH YOUR OWN FROM FIREBASE CONSOLE
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            // Paste your actual firebaseConfig object here if not running in the AI environment
+            apiKey: "AIzaSyDhWM_ZvxhwcrRYD2uPWLBGZ1wRxHcnxaE",
+  authDomain: "sarvsaathi-web.firebaseapp.com",
+  projectId: "sarvsaathi-web",
+  storageBucket: "sarvsaathi-web.firebasestorage.app",
+  messagingSenderId: "559858639080",
+  appId: "1:559858639080:web:4c986869cbd2461376695d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Paths for Collections (Adhering to strict environment rules)
+        // In a standard deployment, you could use 'campaigns', 'slides', etc. at the root.
+        const PATHS = {
+            CAMPAIGNS: collection(db, 'artifacts', appId, 'public', 'data', 'campaigns'),
+            DONATIONS: collection(db, 'artifacts', appId, 'public', 'data', 'donations'),
+            HERO_SLIDES: collection(db, 'artifacts', appId, 'public', 'data', 'hero_slides'),
+            GALLERY: collection(db, 'artifacts', appId, 'public', 'data', 'gallery')
+        };
+
+        // =========================================================
+        // DATA SEEDING (PRESERVE DUMMY DATA)
+        // =========================================================
+        const SEED_SLIDES = [
+            { img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80', heading: 'Giving Hope, Creating Smiles' },
+            { img: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80', heading: 'Empowering Communities Together' },
+            { img: 'https://images.unsplash.com/photo-1529390003868-6c01d73923f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80', heading: 'Education for Every Child' },
+            { img: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80', heading: 'Healthcare for the Needy' },
+            { img: 'https://images.unsplash.com/photo-1542810634-71277d95dcbb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80', heading: 'Building a Better Future' }
+        ];
+
+        const SEED_GALLERY = [
+            { img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80', caption: 'Providing quality education to rural children.' },
+            { img: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80', caption: 'Organizing free health camps for the elderly.' },
+            { img: 'https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=800&q=80', caption: 'Empowering women through skill development.' },
+            { img: 'https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?auto=format&fit=crop&w=800&q=80', caption: 'Distributing food and essential supplies.' },
+            { img: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80', caption: 'Clean water initiatives in remote villages.' }
+        ];
+
+        const SEED_CAMPAIGNS = [
+            {
+                title: 'Winter Warmth Drive 2025',
+                category: 'Helping the Old',
+                status: 'Running',
+                raised: 45000,
+                target: 100000,
+                isUrgent: true,
+                startDate: '2025-10-01',
+                img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80',
+                shortDesc: 'Distributing blankets and warm clothes to the homeless elderly in North India.',
+                content: 'Every winter, hundreds of homeless individuals suffer from the bitter cold. Our Winter Warmth Drive aims to provide high-quality woolens, blankets, and heaters to shelters across 5 cities.',
+                gallery: []
+            },
+            {
+                title: 'Village School Reconstruction',
+                category: 'Education',
+                status: 'Completed',
+                raised: 550000,
+                target: 500000,
+                isUrgent: false,
+                startDate: '2024-01-15',
+                endDate: '2024-08-20',
+                img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80',
+                shortDesc: 'Rebuilding a dilapidated school in rural Bihar to ensure safety for 200 students.',
+                content: 'The primary school in Rampur village was unsafe. With your help, we rebuilt 5 classrooms, installed solar lights, and built separate washrooms for girls.',
+                story: 'The new school building was inaugurated on Independence Day. Enrollment has increased by 40% since the renovation. The smile on the children\'s faces is our biggest reward.',
+                gallery: [
+                    'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80'
+                ]
+            }
+        ];
+
+        async function seedDatabaseIfEmpty() {
+            try {
+                const snapshot = await getDocs(PATHS.CAMPAIGNS);
+                if (snapshot.empty) {
+                    console.log("Database empty. Seeding dummy data...");
+                    // Seed Campaigns
+                    for(const c of SEED_CAMPAIGNS) await addDoc(PATHS.CAMPAIGNS, c);
+                    // Seed Slides
+                    for(const s of SEED_SLIDES) await addDoc(PATHS.HERO_SLIDES, s);
+                    // Seed Gallery
+                    for(const g of SEED_GALLERY) await addDoc(PATHS.GALLERY, g);
+                    console.log("Seeding complete.");
+                    return true; // Indicates seeding happened
+                }
+            } catch (error) {
+                console.error("Error seeding database:", error);
+            }
+            return false;
+        }
+
+        // =========================================================
+        // STATIC CONTENT (Impact Stories - Kept client-side for now)
+        // =========================================================
+        const IMPACT_STORIES = [
+            {
+                id: 101,
+                title: "Women Leading Change",
+                img: "https://images.unsplash.com/photo-1607904323620-802526e031a0?auto=format&fit=crop&w=800&q=80",
+                desc: "Through our vocational training programs, women are gaining financial independence and transforming their communities.",
+                fullContent: "Sunita Devi, a 35-year-old mother of three from a remote village in Bihar, struggled to make ends meet. Her husband's income as a daily wage laborer was erratic. \n\nIn 2025, she joined Sarvsaathi's 'Swabhiman' skill development center. Within 3 months, she mastered tailoring and embroidery. Today, Sunita runs a small boutique from her home, employing two other women from her neighborhood. She now earns ₹12,000 monthly, ensuring her children go to private school. Her story is a testament to how one empowered woman can uplift an entire community."
+            },
+            {
+                id: 102,
+                title: "Healthcare for All",
+                img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+                desc: "Mobile health clinics bringing quality healthcare to remote villages and underserved communities.",
+                fullContent: "In the tribal belts of Jharkhand, the nearest hospital is often 50km away. This distance can be fatal. \n\nSarvsaathi launched the 'Arogya on Wheels' mobile clinic to bridge this gap. Last month, our doctors identified severe pneumonia in 5-year-old Raju during a routine camp. He was immediately provided with nebulization and antibiotics free of cost. His parents say Sarvsaathi saved their son's life. We have treated over 15,000 such patients in the last year alone."
+            },
+            {
+                id: 103,
+                title: "Building Sustainable Livelihoods",
+                img: "https://images.unsplash.com/photo-1617634667039-8e4cb277ab46?auto=format&fit=crop&w=800&q=80",
+                desc: "Skill development and entrepreneurship training creating new opportunities for economic growth.",
+                fullContent: "Farmers in the arid regions of Rajasthan faced crop failure year after year. Sarvsaathi introduced them to modern drip irrigation techniques and organic farming methods. \n\nWe formed a cooperative of 50 farmers, helping them secure fair prices for their produce by eliminating middlemen. Today, their yield has increased by 40%, and they are exporting organic spices to cities. This initiative has turned a struggle for survival into a thriving business model."
+            }
+        ];
+
+        // =========================================================
+        // STATE MANAGEMENT
+        // =========================================================
+        window.DB_STATE = { 
+            campaigns: [], 
+            donations: [], 
+            slides: [],
+            gallery: [],
+            isAdmin: sessionStorage.getItem('ss_admin') === 'true' 
+        };
+
+        // =========================================================
+        // DB FUNCTIONS (Replaces LocalStorage logic)
+        // =========================================================
+        
+        async function fetchAllData() {
+            try {
+                const [cSnap, sSnap, gSnap, dSnap] = await Promise.all([
+                    getDocs(PATHS.CAMPAIGNS),
+                    getDocs(PATHS.HERO_SLIDES),
+                    getDocs(PATHS.GALLERY),
+                    getDocs(PATHS.DONATIONS)
+                ]);
+
+                window.DB_STATE.campaigns = cSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                window.DB_STATE.slides = sSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                window.DB_STATE.gallery = gSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                window.DB_STATE.donations = dSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+            } catch (e) {
+                console.error("Error fetching data:", e);
+                alert("Failed to load data. Please check your connection.");
+            }
+        }
+
+        // --- EXPOSED ACTIONS (Called by UI) ---
+        
+        window.addCampaignToDB = async (data) => { 
+            if(!auth.currentUser) return;
+            try {
+                await addDoc(PATHS.CAMPAIGNS, data);
+                await fetchAllData();
+                if(window.location.hash === '#admin') renderAdminDashboard();
+            } catch(e) { console.error(e); alert("Error adding campaign"); }
+        };
+
+        window.updateCampaignInDB = async (id, data) => { 
+            if(!auth.currentUser) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'campaigns', id);
+                await updateDoc(ref, data);
+                await fetchAllData();
+                if(window.location.hash === '#admin') renderAdminDashboard();
+                if(window.location.hash.includes('campaign-details')) renderCampaignDetail(window.location.hash);
+            } catch(e) { console.error(e); alert("Error updating campaign"); }
+        };
+
+        window.deleteCampaignFromDB = async (id) => { 
+            if(!auth.currentUser || !confirm("Delete this campaign?")) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'campaigns', id);
+                await deleteDoc(ref);
+                await fetchAllData();
+                renderAdminDashboard();
+            } catch(e) { console.error(e); alert("Error deleting campaign"); }
+        };
+
+        window.addDonationToDB = async (data) => { 
+            if(!auth.currentUser) return;
+            try {
+                await addDoc(PATHS.DONATIONS, { ...data, date: new Date().toISOString() });
+                await fetchAllData();
+            } catch(e) { console.error(e); }
+        };
+
+        window.addSlideToDB = async (data) => {
+            if(!auth.currentUser) return;
+            try {
+                await addDoc(PATHS.HERO_SLIDES, data);
+                await fetchAllData();
+                renderAdminDashboard();
+            } catch(e) { console.error(e); alert("Error adding slide"); }
+        }
+
+        window.deleteSlideFromDB = async (id) => {
+            if(!auth.currentUser || !confirm("Delete this slide?")) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'hero_slides', id);
+                await deleteDoc(ref);
+                await fetchAllData();
+                renderAdminDashboard();
+            } catch(e) { console.error(e); alert("Error deleting slide"); }
+        }
+
+        window.addGalleryItemToDB = async (data) => {
+            if(!auth.currentUser) return;
+            try {
+                await addDoc(PATHS.GALLERY, data);
+                await fetchAllData();
+                renderAdminDashboard();
+            } catch(e) { console.error(e); alert("Error adding image"); }
+        }
+
+        window.deleteGalleryItemFromDB = async (id) => {
+            if(!auth.currentUser || !confirm("Delete this gallery item?")) return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'gallery', id);
+                await deleteDoc(ref);
+                await fetchAllData();
+                renderAdminDashboard();
+            } catch(e) { console.error(e); alert("Error deleting image"); }
+        }
+
+        // =========================================================
+        // ROUTING & APP INIT
+        // =========================================================
+        const appEl = document.getElementById('app');
+
+        // Main initialization logic
+        async function initApp() {
+            // 1. Auth
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+
+            // 2. Data Loading & Seeding
+            await seedDatabaseIfEmpty();
+            await fetchAllData();
+
+            // 3. Remove Loader
+            document.getElementById('loader').style.display = 'none';
+
+            // 4. Initial Route
+            window.handleRoute();
+        }
+
+        window.handleRoute = async () => {
+            const hash = window.location.hash || '#home';
+            window.scrollTo(0,0);
+            
+            // Clear slider intervals if running
+            if(window.sliderInterval) { clearInterval(window.sliderInterval); window.sliderInterval = null; }
+            if(window.galleryInterval) { clearInterval(window.galleryInterval); window.galleryInterval = null; }
+
+            if (hash === '#home') renderHome();
+            else if (hash === '#about') renderAbout();
+            else if (hash === '#campaigns') renderCampaigns();
+            else if (hash.startsWith('#campaign-details')) renderCampaignDetail(hash);
+            else if (hash === '#donate') renderDonate();
+            else if (hash === '#contact') renderContact();
+            else if (hash === '#login') renderLogin();
+            else if (hash === '#admin') { 
+                if(window.DB_STATE.isAdmin) renderAdminDashboard(); 
+                else window.location.hash = '#login'; 
+            }
+            setTimeout(() => AOS.init({ once: true }), 100);
+        };
+
+        window.addEventListener('hashchange', window.handleRoute);
+        // Start App
+        initApp();
+
+
+        // =========================================================
+        // RENDER FUNCTIONS (UI LOGIC - Same as original mostly)
+        // =========================================================
+
+        function renderHome() {
+            const slides = window.DB_STATE.slides;
+            const gallery = window.DB_STATE.gallery;
+            
+            let slidesHTML = '';
+            if(slides.length > 0) {
+                slides.forEach((s, i) => {
+                    slidesHTML += `
+                        <div class="slide ${i === 0 ? 'active' : ''}" id="slide-${i}">
+                            <img src="${s.img}" class="w-full h-full object-cover scale-105" alt="Slide Image">
+                            <div class="absolute inset-0 bg-gradient-to-b from-brand-teal/80 via-brand-teal/40 to-brand-teal/80 mix-blend-multiply"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="slide-content text-center text-white px-4 max-w-4xl">
+                                    <span class="bg-brand-orange text-white text-xs font-bold tracking-widest uppercase px-4 py-1 rounded-full mb-6 inline-block shadow-lg">Est. 2025</span>
+                                    <h1 class="text-4xl md:text-7xl font-bold mb-6 font-serif leading-tight drop-shadow-lg">${s.heading}</h1>
+                                    <p class="text-xl md:text-2xl mb-10 text-gray-100 max-w-2xl mx-auto font-light drop-shadow">Join our mission to uplift the underprivileged and build a sustainable future for all.</p>
+                                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                                        <a href="#donate" class="bg-brand-orange hover:bg-orange-600 text-white text-lg font-bold px-10 py-4 rounded-full shadow-lg transition hover:-translate-y-1">Donate Now</a>
+                                        <a href="#about" class="bg-white/10 hover:bg-white/20 text-white border-2 border-white/30 text-lg font-bold px-10 py-4 rounded-full shadow-lg transition backdrop-blur-sm">Our Mission</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                 slidesHTML = `<div class="slide active flex items-center justify-center bg-gray-900 text-white"><h1>Loading Slides...</h1></div>`;
+            }
+
+            let galleryHTML = '';
+            if (gallery.length > 0) {
+                galleryHTML = gallery.map((item, index) => `
+                    <div class="gallery-slide ${index === 0 ? 'active' : ''} w-full flex-shrink-0" id="gallery-slide-${index}">
+                        <div class="relative h-[400px] md:h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="${item.img}" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 to-transparent p-8 pt-20">
+                                <p class="text-white text-xl md:text-2xl font-serif font-bold text-center drop-shadow-md ">"${item.caption}"</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                galleryHTML = '<div class="text-center p-10 text-gray-500">No images added to gallery yet.</div>';
+            }
+
+            appEl.innerHTML = `
+                <section class="relative h-[90vh] overflow-hidden bg-gray-900">
+                    ${slidesHTML}
+                </section>
+
+                <section class="py-12 bg-white relative z-20 -mt-16 mx-4 md:mx-20 rounded-2xl shadow-2xl grid grid-cols-2 md:grid-cols-3 gap-8 divide-x divide-gray-100 border-b-4 border-brand-orange">
+                    ${statItem('1000+', 'Lives Impacted', 'fa-users')}
+                    ${statItem('100+', 'Cattles Served', 'fa-cow')}
+                    ${statItem('100%', 'Transparency', 'fa-check-circle')}
+                </section>
+                
+                <section class="py-20 bg-gray-50 border-b border-gray-200">
+                    <div class="container mx-auto px-6">
+                        <div class="text-center mb-12" data-aos="fade-up">
+                            <span class="text-brand-orange font-bold uppercase tracking-widest text-sm block mb-2">Our Impact</span>
+                            <h2 class="text-4xl font-bold font-serif text-gray-900 mb-6">What We Do</h2>
+                            <div class="w-24 h-1 bg-brand-teal mx-auto mb-8 rounded-full"></div>
+                        </div>
+
+                        <div class="max-w-4xl mx-auto" data-aos="zoom-in">
+                            <div class="relative overflow-hidden rounded-2xl">
+                                <div class="flex" id="gallery-container">
+                                    ${galleryHTML}
+                                </div>
+                                <button onclick="prevGallery()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-3 rounded-full backdrop-blur-sm transition"><i class="fas fa-chevron-left"></i></button>
+                                <button onclick="nextGallery()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-3 rounded-full backdrop-blur-sm transition"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-20 bg-white">
+                    <div class="container mx-auto px-6 text-center max-w-3xl" data-aos="fade-up">
+                        <span class="text-brand-orange font-bold uppercase tracking-widest text-sm block mb-2">Who We Are</span>
+                        <h2 class="text-4xl font-bold font-serif text-gray-900 mb-6">Welcome to Sarvsaathi</h2>
+                        <div class="w-24 h-1 bg-brand-teal mx-auto mb-8 rounded-full"></div>
+                        <p class="text-justify text-lg text-gray-600 leading-relaxed mb-12 ">
+                            Sarvsaathi Welfare Trust is a registered non-profit dedicated to bridging the gap between compassion and need. Founded in 2025, we work tirelessly to empower marginalized communities through holistic programs in <strong>Education, Healthcare, Livelihood, and Elderly Care</strong>. We believe that every individual, regardless of their background, deserves the opportunity to live a life of dignity and self-reliance.
+                        </p>
+                        <a href="#about" class="text-brand-teal font-bold hover:text-brand-orange transition items-center inline-flex group">
+                            Read Our Full Story <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="py-24 bg-brand-light relative overflow-hidden">
+                     <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-30"></div>
+                    <div class="container mx-auto px-6 relative z-10">
+                        <div class="text-center mb-16" data-aos="fade-down">
+                            <h2 class="text-4xl font-bold font-serif mb-4 text-gray-900">Urgent <span class="text-brand-orange">Causes</span></h2>
+                            <div class="w-20 h-1 bg-brand-orange mx-auto rounded"></div>
+                            <p class="text-gray-600 mt-4 text-lg">These projects need your immediate support to create impact.</p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-8">
+                            ${window.DB_STATE.campaigns.slice(0,3).map(c => renderCampaignCard(c)).join('')}
+                        </div>
+
+                        <div class="text-center mt-12">
+                            <a href="#campaigns" class="inline-block border-2 border-brand-teal text-brand-teal px-8 py-3 rounded-full font-bold hover:bg-brand-teal hover:text-white transition">View All Campaigns</a>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="py-24 bg-white">
+                    <div class="container mx-auto px-6">
+                        <div class="text-center mb-16" data-aos="fade-up">
+                            <span class="text-brand-teal font-bold uppercase tracking-widest text-sm block mb-2">Real Transformation</span>
+                            <h2 class="text-4xl font-bold font-serif mb-4 text-gray-900">Stories of Impact</h2>
+                            <p class="text-gray-500 text-lg max-w-xl mx-auto">Read about the lives changed through your generosity and our programs.</p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-8">
+                            ${IMPACT_STORIES.map(s => `
+                                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-lg hover:shadow-2xl transition duration-300 flex flex-col group" data-aos="fade-up">
+                                    <div class="h-60 overflow-hidden relative">
+                                        <img src="${s.img}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                                        <div class="absolute inset-0 bg-brand-teal/0 group-hover:bg-brand-teal/20 transition duration-300"></div>
+                                    </div>
+                                    <div class="p-8 flex flex-col flex-1">
+                                        <h3 class="text-2xl font-bold mb-3 font-serif text-gray-900 group-hover:text-brand-teal transition">${s.title}</h3>
+                                        <p class="text-gray-600 mb-6 leading-relaxed line-clamp-3">${s.desc}</p>
+                                        <div class="mt-auto pt-6 border-t border-gray-100">
+                                            <button onclick="window.openStoryModal(${s.id})" class="text-brand-orange font-bold flex items-center hover:gap-2 transition-all uppercase tracking-wide text-sm">
+                                                Read Full Story <i class="fas fa-arrow-right ml-2"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="py-24 bg-brand-teal text-white relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 animate-pulse"></div>
+                    <div class="container mx-auto px-6 relative z-10">
+                        <div class="text-center bg-brand-dark/30 p-12 rounded-3xl max-w-4xl mx-auto backdrop-blur-sm border border-white/10" data-aos="zoom-in">
+                            <h2 class="text-4xl font-bold font-serif mb-6">Ready to create an impact?</h2>
+                            <p class="mb-8 text-xl opacity-90 max-w-xl mx-auto">Your contribution, no matter the size, has the power to change a life forever.</p>
+                            <button onclick="window.location.hash='#donate'" class="bg-brand-orange text-white font-bold py-4 px-12 rounded-full shadow-xl hover:bg-orange-600 transition hover:scale-105 text-lg">
+                                Make a Donation Today
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            `;
+
+            // Start Hero Slider Logic
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            if (totalSlides > 1) {
+                window.sliderInterval = setInterval(() => {
+                    if(document.getElementById(`slide-${currentSlide}`)) {
+                        document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+                        currentSlide = (currentSlide + 1) % totalSlides;
+                        document.getElementById(`slide-${currentSlide}`).classList.add('active');
+                    }
+                }, 5000); 
+            }
+
+            // Start Gallery Slider Logic
+            window.galleryIndex = 0;
+            const totalGallery = gallery.length;
+            
+            window.showGallerySlide = (n) => {
+                if (totalGallery === 0) return;
+                const prev = document.getElementById(`gallery-slide-${window.galleryIndex}`);
+                if(prev) prev.classList.remove('active');
+                
+                window.galleryIndex = (n + totalGallery) % totalGallery;
+                
+                const next = document.getElementById(`gallery-slide-${window.galleryIndex}`);
+                if(next) next.classList.add('active');
+            };
+
+            window.nextGallery = () => window.showGallerySlide(window.galleryIndex + 1);
+            window.prevGallery = () => window.showGallerySlide(window.galleryIndex - 1);
+
+            if (totalGallery > 1) {
+                window.galleryInterval = setInterval(window.nextGallery, 4000); 
+            }
+        }
+
+        function renderAbout() {
+             appEl.innerHTML = `
+        <div class="relative h-[60vh] flex items-center justify-center bg-fixed bg-center bg-cover" style="background-image: url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+            <div class="absolute inset-0 bg-brand-teal/80 mix-blend-multiply"></div>
+            
+            <div class="relative z-10 text-center text-white px-6" data-aos="fade-up">
+                <span class="uppercase tracking-[0.3em] text-sm font-bold text-brand-orange mb-4 block">Who We Are</span>
+                <h1 class="text-5xl md:text-7xl font-bold font-serif mb-6">Our Story</h1>
+                <p class="text-xl md:text-2xl font-light tracking-wide max-w-2xl mx-auto">"Service to others is the rent you pay for your room here on earth."</p>
+            </div>
+        </div>
+
+        <section class="py-24 bg-white overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="relative" data-aos="fade-right">
+                        <div class="absolute top-0 left-0 w-full h-full bg-brand-orange rounded-2xl transform -translate-x-4 -translate-y-4"></div>
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="relative rounded-2xl shadow-2xl w-full z-10 object-cover h-[500px] border-4 border-white">
+                        <div class="absolute bottom-8 right-8 z-20 bg-white p-6 rounded-lg shadow-xl max-w-xs hidden md:block">
+                            <p class="text-brand-teal font-bold font-serif text-lg">"We started with 3 volunteers. Now we are 500 strong."</p>
+                        </div>
+                    </div>
+
+                    <div data-aos="fade-left">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="h-1 w-12 bg-brand-orange"></span>
+                            <span class="text-brand-teal font-bold uppercase tracking-widest text-sm">Since 2025</span>
+                        </div>
+                        <h2 class="text-4xl font-bold font-serif text-gray-900 mb-6">It Started With A Promise</h2>
+                        <p class="text-lg text-gray-600 leading-8 mb-6">
+                            Sarvsaathi Welfare Trust wasn't born in a boardroom. It started in the narrow lanes of Delhi during the challenging winter of 2025. Our founder witnessed a group of children huddled around a small fire, burning plastic waste to stay warm.
+                        </p>
+                        <p class="text-lg text-gray-600 leading-8 mb-8">
+                            That night, a promise was made—not just to provide blankets, but to build a future where no child is denied warmth, education, or dignity.
+                        </p>
+                        
+                        <div class="grid grid-cols-3 gap-6 border-t border-gray-200 pt-8">
+                            <div>
+                                <h4 class="text-3xl font-bold text-brand-orange">50+</h4>
+                                <p class="text-xs text-gray-500 uppercase mt-1 font-bold">Volunteers Active</p>
+                            </div>
+                            <div>
+                                <h4 class="text-3xl font-bold text-brand-orange">5+</h4>
+                                <p class="text-xs text-gray-500 uppercase mt-1 font-bold">States Reached</p>
+                            </div>
+                            <div>
+                                <h4 class="text-3xl font-bold text-brand-orange">100%</h4>
+                                <p class="text-xs text-gray-500 uppercase mt-1 font-bold">Commitment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-24 bg-brand-light relative">
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+                <div class="absolute top-10 right-10 w-64 h-64 bg-brand-orange/5 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 left-10 w-64 h-64 bg-brand-teal/5 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl font-bold font-serif text-gray-900 mb-4">Our Guiding Light</h2>
+                    <div class="w-20 h-1 bg-brand-orange mx-auto mb-4"></div>
+                    <p class="text-gray-600 text-lg">We are driven by a set of core principles that define who we are.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-10 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-brand-teal group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 bg-teal-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-teal transition duration-300 transform group-hover:scale-110">
+                            <i class="fas fa-bullseye text-3xl text-brand-teal group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 font-serif text-gray-900">Our Mission</h3>
+                        <p class="text-gray-600 leading-relaxed">To empower underprivileged communities by providing access to quality education, healthcare, and sustainable livelihood opportunities.</p>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-brand-orange group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-orange transition duration-300 transform group-hover:scale-110">
+                            <i class="fas fa-eye text-3xl text-brand-orange group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 font-serif text-gray-900">Our Vision</h3>
+                        <p class="text-gray-600 leading-relaxed">A society built on equity and compassion, where every individual has the opportunity to live a life of dignity and self-reliance.</p>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-b-4 border-gray-800 group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-gray-800 transition duration-300 transform group-hover:scale-110">
+                            <i class="fas fa-hand-holding-heart text-3xl text-gray-800 group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 font-serif text-gray-900">Core Values</h3>
+                        <p class="text-gray-600 leading-relaxed">Transparency, Empathy, Integrity, and Inclusiveness are the non-negotiable pillars of our foundation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold font-serif text-gray-900 mb-4">Faces Behind the Change</h2>
+                    <p class="text-gray-500">The dedicated team working tirelessly on the ground.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-1 gap-8">
+                    <div class="group text-center">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white shadow-xl group-hover:border-brand-orange transition duration-300">
+                            <img src="https://media-ccu2-2.cdn.whatsapp.net/v/t61.24694-24/460340891_1246554526471501_5874677215097959626_n.jpg?ccb=11-4&oh=01_Q5Aa3gFJjIBgEBVC25KnIarplbKK8Ag86u_07NWqXhBU7r4n6w&oe=696A1067&_nc_sid=5e03e0&_nc_cat=111" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900">Prateek Sehgal</h4>
+                        <p class="text-brand-orange text-sm font-bold uppercase tracking-wide">Founder & Trustee</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    `;
+        }
+
+        function renderCampaigns() {
+            const all = window.DB_STATE.campaigns;
+            const active = all.filter(c => c.status === 'Running' || c.status === 'Upcoming');
+            const completed = all.filter(c => c.status === 'Completed');
+            
+            appEl.innerHTML = `
+                <div class="bg-gray-50 py-16 text-center">
+                    <h1 class="text-4xl font-bold font-serif text-gray-900">Our Initiatives</h1>
+                    <p class="text-gray-600 mt-2">Supporting holistic development across India</p>
+                </div>
+                
+                <div class="container mx-auto px-6 py-12 min-h-screen">
+                    <div class="mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900 font-serif mb-8 border-l-4 border-brand-orange pl-4">Active Campaigns</h2>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            ${active.length ? active.map(c => renderCampaignCard(c)).join('') : '<p class="text-gray-500">No active campaigns.</p>'}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 font-serif mb-8 border-l-4 border-green-600 pl-4">Success Stories</h2>
+                        <div class="grid md:grid-cols-3 gap-8 opacity-95">
+                            ${completed.length ? completed.map(c => renderCampaignCard(c)).join('') : '<p class="text-gray-500">No completed campaigns yet.</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLogin() {
+            appEl.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center bg-gray-100">
+                    <div class="bg-white p-10 rounded shadow-xl w-full max-w-md border-t-4 border-brand-orange">
+                        <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Admin Login</h2>
+                        <form id="loginForm">
+                            <input id="u" class="w-full border p-3 rounded mb-4 focus:border-brand-orange outline-none" placeholder="Username">
+                            <input id="p" type="password" class="w-full border p-3 rounded mb-6 focus:border-brand-orange outline-none" placeholder="Password">
+                            <button type="submit" class="w-full bg-gray-900 text-white font-bold py-3 rounded hover:bg-gray-800 transition">Login Dashboard</button>
+                        </form>
+                        <p class="text-center text-gray-400 text-xs mt-4">Hint: password is 'adminpr@123#'</p>
+                    </div>
+                </div>
+            `;
+
+            // Attach event listener immediately after rendering the form
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const p = document.getElementById('p').value;
+                if(p === 'admin123') { 
+                    window.DB_STATE.isAdmin = true; 
+                    sessionStorage.setItem('ss_admin', 'true'); 
+                    window.location.hash = '#admin'; 
+                } else { 
+                    alert('Wrong Password'); 
+                }
+            });
+        }
+
+        function renderCampaignDetail(hash) {
+            const id = new URLSearchParams(hash.split('?')[1]).get('id');
+            const c = window.DB_STATE.campaigns.find(x => x.id === id);
+            if(!c) return appEl.innerHTML = `<div class="py-32 text-center text-2xl font-bold">Campaign Not Found</div>`;
+            
+            const isCompleted = c.status === 'Completed';
+            const percent = c.target > 0 ? Math.min((c.raised / c.target) * 100, 100) : 0;
+            
+            let galleryHTML = '';
+            if(isCompleted && c.gallery && c.gallery.length > 0) {
+                galleryHTML = `
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-bold mb-6 font-serif">Impact Gallery</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            ${c.gallery.map(img => `<img src="${img}" class="rounded h-48 w-full object-cover shadow-md hover:scale-105 transition">`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            appEl.innerHTML = `
+                <div class="bg-white min-h-screen">
+                    <div class="h-[60vh] relative">
+                        <img src="${c.img}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/50"></div>
+                        <div class="absolute bottom-0 left-0 container mx-auto px-6 pb-12 text-white">
+                            <span class="bg-brand-orange px-3 py-1 rounded text-sm font-bold uppercase tracking-wide">${c.category}</span>
+                            ${c.isUrgent ? '<span class="ml-2 bg-red-600 px-3 py-1 rounded text-sm font-bold uppercase tracking-wide animate-pulse">URGENT</span>' : ''}
+                            <h1 class="text-5xl font-bold font-serif mt-2 shadow-sm">${c.title}</h1>
+                        </div>
+                    </div>
+                    
+                    <div class="container mx-auto px-6 py-12 grid lg:grid-cols-3 gap-12">
+                        <div class="lg:col-span-2">
+                            ${isCompleted ? `
+                                <div class="bg-green-50 p-6 rounded mb-8 border border-green-200 flex items-center">
+                                    <i class="fas fa-check-circle text-3xl text-green-600 mr-4"></i>
+                                    <div>
+                                        <h2 class="text-xl font-bold text-green-800">Project Completed</h2>
+                                        <p class="text-green-700">Ended on: ${c.endDate || 'N/A'}</p>
+                                    </div>
+                                </div>
+                                <h2 class="text-2xl font-bold mb-4 font-serif">Success Story</h2>
+                                <p class="text-lg text-gray-600 leading-relaxed whitespace-pre-line">${c.story || "Story coming soon..."}</p>
+                                ${galleryHTML}
+                            ` : `
+                                <h2 class="text-2xl font-bold mb-4 font-serif">About the Campaign</h2>
+                                <p class="text-lg text-gray-600 leading-relaxed whitespace-pre-line">${c.content}</p>
+                            `}
+                        </div>
+                        
+                        <div>
+                            <div class="bg-white p-8 rounded-xl shadow-xl sticky top-24 border border-gray-100">
+                                <div class="mb-6">
+                                    <div class="flex justify-between mb-2 items-end">
+                                        <span class="text-3xl font-bold text-brand-orange">₹${c.raised.toLocaleString()}</span>
+                                        <span class="text-sm text-gray-500 mb-1">of ₹${c.target.toLocaleString()}</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="bg-brand-teal h-3 rounded-full transition-all duration-1000" style="width: ${percent}%"></div>
+                                    </div>
+                                    <div class="flex justify-between mt-2 text-xs font-bold text-gray-500">
+                                        <span>${Math.round(percent)}% Funded</span>
+                                        <span class="${isCompleted ? 'text-green-600' : 'text-blue-600'}">${c.status}</span>
+                                    </div>
+                                </div>
+                                
+                                ${!isCompleted ? `
+                                    <button onclick="window.location.hash='#donate'" class="w-full bg-brand-orange text-white font-bold py-4 rounded hover:bg-orange-600 shadow-lg transform hover:-translate-y-1 transition">
+                                        Donate Now
+                                    </button>
+                                    <p class="text-center text-xs text-gray-400 mt-4">Secure Payment via SSL</p>
+                                ` : `
+                                    <div class="text-center font-bold text-gray-500 p-4 bg-gray-100 rounded">
+                                        Donations Closed
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDonate() {
+            appEl.innerHTML = `
+                <div class="bg-brand-light min-h-screen py-16 flex items-center justify-center">
+                    <div class="container mx-auto px-4">
+                        <div class="bg-white w-full max-w-6xl mx-auto rounded-3xl shadow-2xl overflow-hidden grid lg:grid-cols-5">
+                            <div class="lg:col-span-2 bg-brand-teal text-white p-12 flex flex-col justify-between relative">
+                                <div class="relative z-10">
+                                    <h2 class="text-4xl font-bold font-serif mb-6">Your contribution matters</h2>
+                                    <p class="text-gray-300 mb-8">80G Tax Benefits Available on all donations.</p>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-3"></i> Secure Payment</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-3"></i> Instant Receipt</li>
+                                        <li class="flex items-center"><i class="fas fa-check text-brand-orange mr-3"></i> Transparency Reports</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-3 p-12">
+                                <h2 class="text-3xl font-bold text-gray-900 mb-2">Make a Donation</h2>
+                                <p class="text-gray-500 mb-8">Choose an amount to donate</p>
+                                
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <button onclick="document.getElementById('customAmount').value=500" class="border-2 border-gray-200 py-4 rounded-xl font-bold text-lg hover:border-brand-orange hover:text-brand-orange transition">₹ 500</button>
+                                    <button onclick="document.getElementById('customAmount').value=1500" class="border-2 border-gray-200 py-4 rounded-xl font-bold text-lg hover:border-brand-orange hover:text-brand-orange transition">₹ 1500</button>
+                                    <button onclick="document.getElementById('customAmount').value=3000" class="border-2 border-brand-orange bg-brand-orange text-white py-4 rounded-xl font-bold shadow-md transform scale-105">₹ 3000</button>
+                                </div>
+                                
+                                <div class="mb-8">
+                                    <label class="text-xs font-bold text-gray-400 uppercase">Or Enter Amount</label>
+                                    <input type="number" id="customAmount" class="w-full border-b-2 text-3xl font-bold outline-none py-2 focus:border-brand-orange" placeholder="Enter Amount" value="3000">
+                                </div>
+                                
+                                <div class="space-y-5 mb-8">
+                                    <input type="text" id="dName" placeholder="Full Name" class="w-full bg-gray-50 border border-gray-200 p-4 rounded-lg focus:outline-brand-orange">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <input type="email" placeholder="Email Address" class="w-full bg-gray-50 border border-gray-200 p-4 rounded-lg focus:outline-brand-orange">
+                                        <input type="tel" placeholder="Phone Number" class="w-full bg-gray-50 border border-gray-200 p-4 rounded-lg focus:outline-brand-orange">
+                                    </div>
+                                </div>
+                                
+                                <button onclick="window.addDonationToDB({amount: parseInt(document.getElementById('customAmount').value), donor: document.getElementById('dName').value}); alert('Donation Successful!');" class="w-full bg-brand-teal text-white font-bold py-5 rounded-xl shadow-lg hover:bg-teal-700 transition transform active:scale-95 text-lg">
+                                    Secure Donate <i class="fas fa-lock ml-2 text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderContact() {
+             appEl.innerHTML = `
+        <div class="bg-white min-h-screen py-16">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4 text-gray-900">Get in Touch</h1>
+                    <p class="text-xl text-gray-600">Have a question or want to volunteer? We'd love to hear from you.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+                    <div class="space-y-8" data-aos="fade-right">
+                        <div class="bg-brand-teal text-white p-10 rounded-2xl shadow-xl relative overflow-hidden">
+                            <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+                            <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-white opacity-10 rounded-full"></div>
+                            <h3 class="text-2xl font-bold mb-6 font-serif">Contact Information</h3>
+                             <div class="space-y-6 relative z-10">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mr-4"><i class="fas fa-map-marker-alt"></i></div>
+                                    <div><h4 class="font-bold text-lg">Head Office</h4><p class="text-white/80">Faridabad<br>121001, Haryana, India</p></div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mr-4"><i class="fas fa-phone-alt"></i></div>
+                                    <div><h4 class="font-bold text-lg">Call Us</h4><p class="text-white/80">+91 98999 85676</p></div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 mr-4"><i class="fas fa-envelope"></i></div>
+                                    <div><h4 class="font-bold text-lg">Email Us</h4><p class="text-white/80">help@sarvsaathi.org</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl shadow-2xl border border-gray-100" data-aos="fade-left">
+                         <form onsubmit="event.preventDefault(); alert('Message Sent Successfully! We will contact you soon.');" netlify>
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div><label class="block text-sm font-bold text-gray-700 mb-2">First Name</label><input type="text" class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-brand-orange" placeholder="Arpan"></div>
+                                <div><label class="block text-sm font-bold text-gray-700 mb-2">Last Name</label><input type="text" class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-brand-orange" placeholder="Bhardwaj"></div>
+                            </div>
+                            <div class="mb-6"><label class="block text-sm font-bold text-gray-700 mb-2">Email</label><input type="email" class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-brand-orange" placeholder="arpan@example.com"></div>
+                            <div class="mb-8"><label class="block text-sm font-bold text-gray-700 mb-2">Message</label><textarea rows="5" class="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:border-brand-orange" placeholder="How can we help?"></textarea></div>
+                            <button class="w-full bg-brand-orange text-white font-bold py-4 rounded-lg hover:bg-orange-600 shadow-lg transition">Send Message <i class="fas fa-paper-plane ml-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        }
+
+        function renderAdminDashboard() {
+            const campaigns = window.DB_STATE.campaigns;
+            const donations = window.DB_STATE.donations;
+            const slides = window.DB_STATE.slides;
+            const gallery = window.DB_STATE.gallery;
+            
+            appEl.innerHTML = `
+                <div class="flex min-h-screen bg-gray-100">
+                    <div class="w-64 bg-gray-900 text-white hidden md:block p-6 flex-shrink-0">
+                        <div class="font-bold text-xl mb-8 tracking-widest">ADMIN PANEL</div>
+                        <button onclick="window.location.hash='#home'; window.DB_STATE.isAdmin=false; sessionStorage.removeItem('ss_admin');" class="text-red-400 hover:text-white flex items-center gap-2">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                    
+                    <div class="flex-1 p-8 overflow-y-auto">
+                        <h1 class="text-3xl font-bold mb-8 text-gray-800">Dashboard Overview</h1>
+                        
+                        <div class="grid grid-cols-3 gap-6 mb-8">
+                            <div class="bg-white p-6 rounded shadow border-l-4 border-green-500">
+                                <h3 class="text-gray-500 text-sm font-bold uppercase">Total Funds</h3>
+                                <p class="text-3xl font-bold mt-2">₹${donations.reduce((a,b)=>a+(b.amount||0),0).toLocaleString()}</p>
+                            </div>
+                            <div class="bg-white p-6 rounded shadow border-l-4 border-blue-500">
+                                <h3 class="text-gray-500 text-sm font-bold uppercase">Active Projects</h3>
+                                <p class="text-3xl font-bold mt-2">${campaigns.filter(c=>c.status==='Running').length}</p>
+                            </div>
+                        </div>
+
+                        <!-- SLIDER MANAGEMENT SECTION -->
+                        <div class="bg-white p-6 rounded-lg shadow mb-8">
+                            <h3 class="font-bold text-lg mb-4 pb-2 border-b">Manage Homepage Slider</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-500 mb-2 uppercase">Add New Slide</h4>
+                                    <form onsubmit="event.preventDefault(); window.addSlideToDB({ img: document.getElementById('sl_img').value, heading: document.getElementById('sl_head').value }); document.getElementById('sl_img').value=''; document.getElementById('sl_head').value='';">
+                                        <input id="sl_img" placeholder="Image URL (Unsplash etc.)" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                        <input id="sl_head" placeholder="Heading Text" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                        <button class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900">Add Slide</button>
+                                    </form>
+                                </div>
+                                <div class="max-h-60 overflow-y-auto border rounded p-2">
+                                    <h4 class="font-bold text-sm text-gray-500 mb-2 uppercase">Current Slides</h4>
+                                    ${slides.map(s => `
+                                        <div class="flex justify-between items-center border-b py-2">
+                                            <div class="flex items-center gap-2">
+                                                <img src="${s.img}" class="w-10 h-10 object-cover rounded">
+                                                <span class="text-xs truncate w-32">${s.heading}</span>
+                                            </div>
+                                            <button onclick="window.deleteSlideFromDB('${s.id}')" class="text-red-500 hover:text-red-700 text-xs font-bold">REMOVE</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GALLERY CAROUSEL MANAGEMENT SECTION -->
+                        <div class="bg-white p-6 rounded-lg shadow mb-8">
+                            <h3 class="font-bold text-lg mb-4 pb-2 border-b">Manage 'What We Do' Carousel</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-500 mb-2 uppercase">Add New Gallery Item</h4>
+                                    <form onsubmit="event.preventDefault(); window.addGalleryItemToDB({ img: document.getElementById('gl_img').value, caption: document.getElementById('gl_cap').value }); document.getElementById('gl_img').value=''; document.getElementById('gl_cap').value='';">
+                                        <input id="gl_img" placeholder="Image URL" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                        <input id="gl_cap" placeholder="Short Sentence/Caption" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                        <button class="bg-brand-teal text-white px-4 py-2 rounded hover:bg-teal-800">Add to Gallery</button>
+                                    </form>
+                                </div>
+                                <div class="max-h-60 overflow-y-auto border rounded p-2">
+                                    <h4 class="font-bold text-sm text-gray-500 mb-2 uppercase">Current Items</h4>
+                                    ${gallery.map(g => `
+                                        <div class="flex justify-between items-center border-b py-2">
+                                            <div class="flex items-center gap-2">
+                                                <img src="${g.img}" class="w-10 h-10 object-cover rounded">
+                                                <span class="text-xs truncate w-32">${g.caption}</span>
+                                            </div>
+                                            <button onclick="window.deleteGalleryItemFromDB('${g.id}')" class="text-red-500 hover:text-red-700 text-xs font-bold">REMOVE</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid lg:grid-cols-3 gap-8">
+                            <div class="bg-white p-6 rounded-lg shadow h-fit">
+                                <h3 class="font-bold text-lg mb-4 pb-2 border-b">Create New Campaign</h3>
+                                <form onsubmit="window.handleAddCampaign(event)">
+                                    <input id="ac_title" placeholder="Campaign Title" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                    
+                                    <select id="ac_cat" class="w-full border p-3 mb-3 rounded bg-white focus:border-brand-orange outline-none">
+                                        <option>Education</option>
+                                        <option>Health</option>
+                                        <option>Animal Protection</option>
+                                        <option>Helping the Old</option>
+                                    </select>
+                                    
+                                    <input id="ac_target" type="number" placeholder="Target Amount (₹)" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                    <input id="ac_img" placeholder="Main Image URL" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" required>
+                                    <textarea id="ac_desc" placeholder="Short Description" class="w-full border p-3 mb-3 rounded focus:border-brand-orange outline-none" rows="3"></textarea>
+                                    
+                                    <div class="flex items-center mb-4">
+                                        <input type="checkbox" id="ac_urgent" class="w-5 h-5 text-brand-orange focus:ring-brand-orange border-gray-300 rounded">
+                                        <label for="ac_urgent" class="ml-2 text-sm font-bold text-red-600 uppercase">Mark as Urgent</label>
+                                    </div>
+
+                                    <button class="bg-brand-orange text-white px-4 py-3 rounded font-bold w-full shadow hover:bg-orange-600 transition">Launch Campaign</button>
+                                </form>
+                            </div>
+                            
+                            <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow overflow-auto h-[600px]">
+                                <h3 class="font-bold text-lg mb-4 pb-2 border-b">All Campaigns</h3>
+                                <table class="w-full text-sm text-left border-collapse">
+                                    <thead class="bg-gray-100 text-gray-600">
+                                        <tr>
+                                            <th class="p-3">Title</th>
+                                            <th class="p-3">Status</th>
+                                            <th class="p-3">Urgent</th>
+                                            <th class="p-3">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${campaigns.map((c, i) => `
+                                            <tr class="border-b hover:bg-gray-50">
+                                                <td class="p-3 font-medium">${c.title}</td>
+                                                <td class="p-3">
+                                                    <span class="px-2 py-1 rounded text-xs font-bold ${c.status==='Completed'?'bg-green-100 text-green-700':'bg-blue-100 text-blue-700'}">${c.status}</span>
+                                                </td>
+                                                <td class="p-3">
+                                                    ${c.isUrgent ? '<span class="text-red-600 font-bold text-xs">YES</span>' : '<span class="text-gray-400 text-xs">NO</span>'}
+                                                </td>
+                                                <td class="p-3">
+                                                    <button onclick="window.openEditModal('${c.id}')" class="text-blue-600 hover:underline mr-3 font-bold">Edit</button>
+                                                    <button onclick="window.deleteCampaignFromDB('${c.id}')" class="text-red-600 hover:underline font-bold">Del</button>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- HELPERS ---
+        function statItem(num, title, icon) { 
+            return `
+                <div class="p-6 text-center group">
+                    <i class="fas ${icon} text-4xl text-brand-orange mb-4 group-hover:scale-110 transition duration-300"></i>
+                    <h3 class="text-4xl font-bold text-gray-900 font-serif mb-1">${num}</h3>
+                    <p class="text-gray-500 uppercase text-xs tracking-wider font-semibold">${title}</p>
+                </div>
+            `; 
+        }
+
+        function renderCampaignCard(c) {
+            const percent = c.target > 0 ? Math.min((c.raised / c.target) * 100, 100) : 0;
+            return `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-gray-100 flex flex-col h-full cursor-pointer relative" onclick="window.location.hash='#campaign-details?id=${c.id}'">
+                    
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="${c.img}" class="w-full h-full object-cover transition duration-700 hover:scale-110">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                             <span class="bg-white/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider text-gray-800 shadow-sm">${c.category}</span>
+                             ${c.isUrgent ? '<span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm animate-pulse">URGENT</span>' : ''}
+                        </div>
+                        
+                        ${c.status === 'Completed' ? '<div class="absolute inset-0 bg-green-900/40 flex items-center justify-center"><span class="bg-green-600 text-white font-bold px-4 py-2 rounded-lg shadow-xl transform rotate-[-5deg] border-2 border-white">COMPLETED</span></div>' : ''}
+                    </div>
+                    
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900 font-serif">${c.title}</h3>
+                        <p class="text-gray-500 text-sm mb-6 line-clamp-3">${c.shortDesc || c.content.substring(0,100)+'...'}</p>
+                        
+                        <div class="mt-auto">
+                            ${c.status === 'Completed' ? 
+                                `<p class="text-sm text-green-600 font-bold mb-2 flex items-center"><i class="fas fa-check-circle mr-2"></i> Success Story Available</p>` : 
+                                `<div class="flex justify-between text-xs font-bold text-gray-600 mb-2">
+                                    <span>₹${c.raised.toLocaleString()}</span>
+                                    <span>${parseInt(percent)}%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                                    <div class="bg-brand-teal h-2 rounded-full" style="width: ${percent}%"></div>
+                                </div>`
+                            }
+                            
+                            <button class="w-full border-2 ${c.status==='Completed' ? 'border-green-600 text-green-600' : 'border-brand-orange text-brand-orange'} font-bold py-2 rounded-lg hover:bg-gray-50 transition uppercase text-sm tracking-wide">
+                                ${c.status === 'Completed' ? 'Read Success Story' : 'Donate Now'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- STORY MODAL LOGIC ---
+        window.openStoryModal = (id) => {
+            const s = IMPACT_STORIES.find(x => x.id === id);
+            if(!s) return;
+            document.getElementById('s_img').src = s.img;
+            document.getElementById('s_title').innerText = s.title;
+            document.getElementById('s_content').innerText = s.fullContent;
+            
+            const modal = document.getElementById('storyModal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('modal-active');
+        }
+
+        window.closeStoryModal = () => {
+            const modal = document.getElementById('storyModal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('modal-active');
+        }
+
+        // --- GLOBAL ACTIONS (Attached to Window) ---
+        window.toggleMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+        
+        window.handleAddCampaign = (e) => { 
+            e.preventDefault(); 
+            window.addCampaignToDB({ 
+                title: document.getElementById('ac_title').value, 
+                category: document.getElementById('ac_cat').value, 
+                status: 'Upcoming', 
+                target: parseInt(document.getElementById('ac_target').value), 
+                raised: 0, 
+                img: document.getElementById('ac_img').value, 
+                shortDesc: document.getElementById('ac_desc').value, 
+                content: document.getElementById('ac_desc').value + " (Full description pending...)", 
+                isUrgent: document.getElementById('ac_urgent').checked,
+                startDate: new Date().toISOString().split('T')[0], 
+                gallery: [] 
+            }); 
+            alert("Campaign Launched!"); 
+        };
+        
+        window.openEditModal = (id) => { 
+            const c = window.DB_STATE.campaigns.find(x => x.id === id); 
+            if(!c) return; 
+            document.getElementById('e_id').value = c.id; 
+            document.getElementById('e_status').value = c.status; 
+            document.getElementById('e_raised').value = c.raised; 
+            document.getElementById('e_startDate').value = c.startDate||''; 
+            document.getElementById('e_endDate').value = c.endDate||''; 
+            document.getElementById('e_story').value = c.story||''; 
+            document.getElementById('e_urgent').checked = c.isUrgent || false;
+            
+            // Populate Images
+            const imgs = c.gallery || [];
+            document.getElementById('e_img1').value = imgs[0] || '';
+            document.getElementById('e_img2').value = imgs[1] || '';
+            document.getElementById('e_img3').value = imgs[2] || '';
+            document.getElementById('e_img4').value = imgs[3] || '';
+            document.getElementById('e_img5').value = imgs[4] || '';
+            
+            document.getElementById('editModal').classList.remove('opacity-0', 'pointer-events-none'); 
+        };
+        
+        window.closeEditModal = () => document.getElementById('editModal').classList.add('opacity-0', 'pointer-events-none');
+        
+        window.saveEdit = (e) => { 
+            e.preventDefault(); 
+            const id = document.getElementById('e_id').value; 
+            
+            // Collect Gallery Images
+            const newGallery = [1,2,3,4,5].map(i => document.getElementById('e_img'+i).value).filter(Boolean);
+            
+            window.updateCampaignInDB(id, { 
+                status: document.getElementById('e_status').value, 
+                raised: parseInt(document.getElementById('e_raised').value), 
+                startDate: document.getElementById('e_startDate').value, 
+                endDate: document.getElementById('e_endDate').value, 
+                story: document.getElementById('e_story').value, 
+                isUrgent: document.getElementById('e_urgent').checked,
+                gallery: newGallery 
+            }); 
+            window.closeEditModal(); 
+            alert("Campaign Updated Successfully!"); 
+        };
+    </script>
+</body>
+</html>
